@@ -3,13 +3,24 @@
 <head>
 <meta charset="utf-8">
 
-<!-- Google tag (gtag.js) -->
+<!-- Google tag (gtag.js) mit Consent Mode v2 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-7PWNXH0B9K"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-7PWNXH0B9K');
+
+  // Standard: keine Einwilligung — GA läuft cookielos, bis der Nutzer zustimmt.
+  // Frühere Einwilligung aus localStorage wird sofort wieder angewandt.
+  var __consent = (function(){ try { return localStorage.getItem('cookie-consent'); } catch(e){ return null; } })();
+  gtag('consent', 'default', {
+    'ad_storage': 'denied',
+    'ad_user_data': 'denied',
+    'ad_personalization': 'denied',
+    'analytics_storage': __consent === 'granted' ? 'granted' : 'denied'
+  });
+
+  gtag('config', 'G-7PWNXH0B9K');G-7PWNXH0B9K
 </script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -24,14 +35,14 @@
 <meta property="og:title" content="X-One Klimagerät ohne Aussenteil · Apitec AG, Meggen">
 <meta property="og:description" content="Kühlung ohne Ausseneinheit. Leise, elegant, energieeffizient. Über 4'000 Geräte schweizweit installiert. CHF 3'050.– pro Gerät.">
 <meta property="og:url" content="https://das-klimageraet.ch/">
-<meta property="og:image" content="https://das-klimageraet.ch/assets/images/fassade-xone.jpg">
+<meta property="og:image" content="https://das-klimageraet.ch/assets/images/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="X-One Klimagerät ohne Aussenteil · Apitec AG, Meggen">
 <meta name="twitter:description" content="Kühlung ohne Ausseneinheit. Über 4'000 Geräte schweizweit installiert. Beratung in Meggen.">
-<meta name="twitter:image" content="https://das-klimageraet.ch/assets/images/fassade-xone.jpg">
+<meta name="twitter:image" content="https://das-klimageraet.ch/assets/images/og-image.jpg">
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232D9BEA'/%3E%3Ctext x='16' y='22' font-family='Manrope,sans-serif' font-size='18' font-weight='700' fill='white' text-anchor='middle'%3EX%3C/text%3E%3C/svg%3E">
 
@@ -42,6 +53,7 @@
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/hero-v5.css">
 <link rel="stylesheet" href="css/hitze-overlay.css">
+<link rel="stylesheet" href="css/consent.css">
 <style>
   /* Inline-Overrides: kein Cache-Problem, höchste Priorität */
   html, body { background: #04080e !important; }
@@ -335,6 +347,10 @@
           <span class="v5-tag v5-tag--bot">
             <span class="v5-tag__dot"></span>
             Touch · Remote · App
+          </span>
+          <span class="v5-tag v5-tag--low">
+            <span class="v5-tag__dot"></span>
+            Kältemittel R32
           </span>
         </div>
       </div>
@@ -1149,6 +1165,67 @@
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- ============ COOKIE-CONSENT (Google Consent Mode v2) ============ -->
+<div class="consent" id="cookie-consent" role="dialog" aria-modal="false" aria-labelledby="consent-title" aria-describedby="consent-text" hidden>
+  <div class="consent__card">
+    <div class="consent__body">
+      <h2 class="consent__title" id="consent-title">Wir respektieren Ihre Privatsphäre</h2>
+      <p class="consent__text" id="consent-text">
+        Wir verwenden Google&nbsp;Analytics, um anonym zu verstehen, wie unsere Website genutzt wird,
+        und sie laufend zu verbessern. Diese Statistik-Cookies werden nur mit Ihrer Einwilligung
+        gesetzt. Technisch notwendige Mittel bleiben davon unberührt. Mehr dazu in der
+        <a href="datenschutz.html" target="_blank" rel="noopener">Datenschutzerklärung</a>.
+      </p>
+    </div>
+    <div class="consent__actions">
+      <button class="consent__btn consent__btn--ghost" type="button" data-consent="denied">Ablehnen</button>
+      <button class="consent__btn consent__btn--accept" type="button" data-consent="granted">Akzeptieren</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  /* ── Cookie-Consent (Google Consent Mode v2) ── */
+  (function () {
+    var KEY = 'cookie-consent';
+    var banner = document.getElementById('cookie-consent');
+    if (!banner) return;
+
+    function store(value) {
+      try { localStorage.setItem(KEY, value); } catch (e) {}
+    }
+    function readStored() {
+      try { return localStorage.getItem(KEY); } catch (e) { return null; }
+    }
+    function apply(value) {
+      if (typeof window.gtag === 'function') {
+        window.gtag('consent', 'update', {
+          'analytics_storage': value === 'granted' ? 'granted' : 'denied'
+        });
+      }
+    }
+
+    var saved = readStored();
+    if (saved === 'granted' || saved === 'denied') {
+      apply(saved); // bereits entschieden — Banner bleibt versteckt
+      return;
+    }
+
+    banner.hidden = false;
+    requestAnimationFrame(function () { banner.classList.add('is-open'); });
+
+    banner.addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-consent]');
+      if (!btn) return;
+      var value = btn.getAttribute('data-consent');
+      store(value);
+      apply(value);
+      banner.classList.remove('is-open');
+      setTimeout(function () { banner.hidden = true; }, 400);
+    });
+  }());
+</script>
 
 <script src="js/main.js"></script>
 <script>

@@ -1,0 +1,125 @@
+/* ============================================================
+   Cookie-Consent — schlankes Banner unten (Google Consent Mode v2)
+   Dunkles Glas-Design, passend zur Navigation.
+   ============================================================ */
+
+.consent {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 900; /* hinter dem Hitze-Overlay (z-index 1000) */
+  display: flex;
+  justify-content: center;
+  padding: clamp(12px, 3vw, 24px);
+  pointer-events: none;
+}
+
+.consent[hidden] {
+  display: none;
+}
+
+.consent__card {
+  pointer-events: auto;
+  width: 100%;
+  max-width: 720px;
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 3vw, 32px);
+  padding: 20px clamp(20px, 3vw, 28px);
+  border-radius: 18px;
+  background: rgba(6, 8, 16, .86);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, .10);
+  box-shadow: 0 28px 70px -24px rgba(0, 0, 0, .7);
+  color: rgba(255, 255, 255, .88);
+
+  transform: translateY(18px);
+  opacity: 0;
+  transition: transform .4s cubic-bezier(.2, .8, .25, 1), opacity .4s ease;
+}
+
+.consent.is-open .consent__card {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.consent__title {
+  margin: 0 0 6px;
+  font-family: var(--sans);
+  font-size: 1rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.consent__text {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: .82rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, .72);
+}
+
+.consent__text a {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.consent__actions {
+  display: flex;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.consent__btn {
+  font-family: var(--sans);
+  font-size: .86rem;
+  font-weight: 600;
+  padding: 11px 20px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background .2s ease, border-color .2s ease, color .2s ease, transform .15s ease;
+}
+
+.consent__btn:active {
+  transform: translateY(1px);
+}
+
+.consent__btn--ghost {
+  background: transparent;
+  border-color: rgba(255, 255, 255, .22);
+  color: rgba(255, 255, 255, .78);
+}
+
+.consent__btn--ghost:hover {
+  border-color: rgba(255, 255, 255, .45);
+  color: #fff;
+}
+
+.consent__btn--accept {
+  background: var(--blue);
+  color: #fff;
+}
+
+.consent__btn--accept:hover {
+  background: var(--blue-dark);
+}
+
+/* Mobile: Karte vertikal, Buttons volle Breite */
+@media (max-width: 640px) {
+  .consent__card {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+  .consent__actions {
+    width: 100%;
+  }
+  .consent__btn {
+    flex: 1;
+  }
+}
